@@ -24,7 +24,7 @@ window.CUSTOM_CONFIG = {
   "imagePath": "img/slide-01.jpg",
   "music": "music/bgMusic.mp3",
   "fonts": [],
-  "slideDuration": 3.0,
+  "slideDuration": 3.2,
   "slides": [
     {
       "src": "img/slide-02.jpg",

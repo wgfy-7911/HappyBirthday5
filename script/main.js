@@ -23,14 +23,14 @@ const DEFAULT_CONFIG = {
   music: "",
   fonts: [],
   slides: [],
-  slideDuration: 3.0
+  slideDuration: 3.2
 };
 
 let audioUrl = "";
 let audio = null;
 let isPlaying = false;
 let timeline = null;
-let slideDuration = 3.0;
+let slideDuration = 3.2;
 
 // 音乐强制预下载：整首抓成 Blob 后走本地 URL 播放，彻底摆脱播放时的网络缓冲
 let audioBlobUrl = "";
@@ -102,7 +102,7 @@ const imagesReady = new Promise(function (resolve) { resolveImagesReady = resolv
 // 把配置写进页面：靠 data-node-name 属性做映射
 function applyConfig(data) {
   const config = Object.assign({}, DEFAULT_CONFIG, data);
-  slideDuration = Number(config.slideDuration) || 3.0;
+  slideDuration = Number(config.slideDuration) || 3.2;
 
   Object.keys(config).forEach(function (key) {
     const value = config[key];
@@ -445,7 +445,7 @@ const animationTimeline = () => {
       { scale: 1, rotationY: 0, color: "#ff69b4", ease: Expo.easeOut }, 0.1, "party")
     .from(".wish h5", 0.5, { opacity: 0, y: 10, skewX: "-15deg" }, "party")
     .staggerTo(".eight svg", 1.5, {
-      visibility: "visible", opacity: 0, scale: 80, repeat: 3, repeatDelay: 1.4
+      visibility: "visible", opacity: 0, scale: 80, repeat: 3, repeatDelay: 1.1
     }, 0.3)
     .call(function () { if (typeof stopAutoFireworks === "function") stopAutoFireworks(); })
     .to(".six", 0.5, { opacity: 0, y: 30, zIndex: "-1" });

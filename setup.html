@@ -229,7 +229,7 @@
       <h2>照片放映（在祝福之后播放）</h2>
       <div class="row">
         <label>每张照片停留秒数</label>
-        <input type="text" id="slideDuration" value="3.0">
+        <input type="text" id="slideDuration" value="3.2">
         <div class="hint">填数字，比如 3 表示每张停留 3 秒</div>
       </div>
       <div class="row">
@@ -282,7 +282,7 @@
       outroSmiley: ":)",
       music: "",
       fonts: [],
-      slideDuration: 3.0,
+      slideDuration: 3.2,
       slides: []
     };
 
@@ -308,7 +308,7 @@
       document.getElementById("photoPreview").src = baseImagePath || "img/avatar-placeholder.svg";
       document.getElementById("photoInfo").textContent = "当前：" + (baseImagePath && baseImagePath !== "img/avatar-placeholder.svg" ? "已加载现有照片（不重新上传则保留）" : "默认占位图");
       document.getElementById("musicInfo").textContent = "当前：" + (baseMusic ? "已加载现有音乐（不重新上传则保留）" : "无音乐");
-      document.getElementById("slideDuration").value = config.slideDuration || 3.0;
+      document.getElementById("slideDuration").value = config.slideDuration || 3.2;
       renderSlides(config.slides || []);
     }
 
@@ -425,7 +425,7 @@
       cfg.imagePath = photoDataUrl || baseImagePath || "img/avatar-placeholder.svg";
       cfg.music = musicDataUrl || baseMusic;
       cfg.fonts = [];
-      cfg.slideDuration = Number(document.getElementById("slideDuration").value) || 3.0;
+      cfg.slideDuration = Number(document.getElementById("slideDuration").value) || 3.2;
       cfg.slides = [];
       Array.prototype.forEach.call(slidesList.querySelectorAll(".slide-row"), function (row) {
         cfg.slides.push({
