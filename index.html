@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>生日快乐!!! :)</title>
+  <link rel="shortcut icon" type="image/svg+xml" href="img/favicon.svg" />
+  <link rel="stylesheet" href="style/style.css">
+</head>
+
+<body>
+  <div class="loadingGate" id="loadingGate">
+    <div class="loading-spinner"></div>
+    <p class="loading-text" id="loadingText">正在准备一份惊喜…</p>
+    <div class="loading-bar"><div class="loading-bar-inner" id="loadingBar"></div></div>
+    <p class="loading-percent" id="loadingPercent">0%</p>
+  </div>
+
+  <button id="playPauseButton" class="play-pause" title="播放或暂停背景音乐" aria-label="播放或暂停背景音乐"></button>
+
+  <div class="verifyGate" id="verifyGate" style="display:none">
+    <p class="verify-title">验证您是否为机器人</p>
+    <p class="verify-poem">最是人间 <input type="text" id="verifyInput" maxlength="6" autocomplete="off" placeholder="___"></p>
+    <p class="verify-error" id="verifyError"></p>
+    <button type="button" class="verify-btn" id="verifyBtn">确认</button>
+  </div>
+
+  <div class="startSign" style="display:none">
+    <p class="two" data-node-name="startHint">准备好了吗？点击开始收下这份惊喜 😊</p>
+    <p id="startButton" class="two button" data-node-name="startButtonLabel">准备好了，我们开始吧！</p>
+  </div>
+
+  <div class="countdownGate" id="countdownGate" style="display:none">
+    <span class="count-num">3</span>
+    <span class="count-num">2</span>
+    <span class="count-num">1</span>
+  </div>
+
+  <div class="container">
+    <div class="one">
+      <h1 class="one">
+        <span data-node-name="greeting">你好啊</span>
+        <span class="greeting-name" data-node-name="name">XX</span>
+      </h1>
+      <p class="two" data-node-name="greetingText">很庆幸能在最美丽的年华遇见最美丽的你</p>
+    </div>
+    <div class="three">
+      <p data-node-name="text1">今天是你的生日啊!!! :D</p>
+    </div>
+    <div class="four">
+      <div class="text-box">
+        <p class="hbd-chatbox" data-node-name="textInChatBox">非常非常非常诚挚的祝你生日快乐！！！很多很多的快乐……</p>
+        <p class="fake-btn" data-node-name="sendButtonLabel">发送</p>
+      </div>
+    </div>
+    <div class="five">
+      <p class="idea-1" data-node-name="text2">作为你的好朋友</p>
+      <p class="idea-2" data-node-name="text3">我认真想了很久</p>
+      <p class="idea-3" data-node-name="text4">决定给你一个惊喜</p>
+      <p class="idea-5">
+        <span class="smiley" data-node-name="smiley">:)</span>
+      </p>
+      <p class="idea-6">
+        <span data-node-name="bigTextPart1">所</span>
+        <span data-node-name="bigTextPart2">以</span>
+      </p>
+    </div>
+    <div class="six">
+      <img src="img/avatar-placeholder.svg" alt="祝福者照片" class="lydia-dp" data-node-name="imagePath">
+      <img src="img/hat.svg" alt="" class="hat">
+      <div class="wish">
+        <h3 class="wish-hbd" data-node-name="wishHeading">生日快乐啊!</h3>
+        <h5 data-node-name="wishText">朱颜长似，头上花枝，岁岁年年。愿君青丝不老，岁岁皆欢。</h5>
+      </div>
+    </div>
+    <div class="seven">
+      <div class="baloons">
+        <img src="img/ballon2.svg" alt=""><img src="img/ballon1.svg" alt=""><img src="img/ballon3.svg" alt="">
+        <img src="img/ballon1.svg" alt=""><img src="img/ballon2.svg" alt=""><img src="img/ballon3.svg" alt="">
+        <img src="img/ballon2.svg" alt=""><img src="img/ballon3.svg" alt=""><img src="img/ballon1.svg" alt="">
+        <img src="img/ballon2.svg" alt=""><img src="img/ballon3.svg" alt=""><img src="img/ballon2.svg" alt="">
+        <img src="img/ballon1.svg" alt=""><img src="img/ballon3.svg" alt=""><img src="img/ballon2.svg" alt="">
+        <img src="img/ballon3.svg" alt=""><img src="img/ballon1.svg" alt=""><img src="img/ballon2.svg" alt="">
+        <img src="img/ballon1.svg" alt=""><img src="img/ballon3.svg" alt=""><img src="img/ballon2.svg" alt="">
+        <img src="img/ballon3.svg" alt=""><img src="img/ballon1.svg" alt=""><img src="img/ballon2.svg" alt="">
+        <img src="img/ballon3.svg" alt=""><img src="img/ballon1.svg" alt=""><img src="img/ballon2.svg" alt="">
+      </div>
+    </div>
+    <div class="eight">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+    </div>
+    <div class="slideshow" id="slideshow"></div>
+
+    <!-- 许愿幕：照片放映之后、流星幕之前，等待用户输入后继续 -->
+    <div class="wishScene" id="wishScene">
+      <canvas id="wishSkyCanvas"></canvas>
+      <div class="wishCard">
+        <p class="wishLine1">请许下你的愿望</p>
+        <p class="wishLine2"><input type="text" id="wishInput" maxlength="60" autocomplete="off" aria-label="写下你的愿望"></p>
+        <p class="wishError" id="wishError"></p>
+        <div class="wishActions">
+          <button type="button" class="wishBtn wishConfirm" id="wishConfirm">确定</button>
+          <button type="button" class="wishBtn wishSkip" id="wishSkip">跳过</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 流星幕：照片放映之后、结尾之前 -->
+    <div class="meteorScene" id="meteorScene">
+      <canvas id="meteorCanvas"></canvas>
+      <div class="meteorCard">
+        <div class="meteorEyebrow">HAPPY BIRTHDAY</div>
+        <h1 class="meteorTitle">生日快乐</h1>
+        <p class="meteorLine">愿你看见的每一颗流星<br>都替你把愿望送到天上</p>
+        <div class="meteorDate">2026 · 12 · 22</div>
+      </div>
+    </div>
+
+    <div class="nine">
+      <p data-node-name="outroText">我希望你喜欢这个小小的惊喜!</p>
+      <p id="replay" data-node-name="replayText">如果你喜欢的话，可以再看一次哦!或者……</p>
+      <a class="christmas-btn" id="toChristmas" href="christmas/index.html">还有一点点东西</a>
+      <p class="last-smile" data-node-name="outroSmiley">:)</p>
+    </div>
+    <canvas id="fireworksCanvas"></canvas>
+  </div>
+
+  <script src="script/config.js"></script>
+  <script src="vendor/TweenMax.min.js"></script>
+  <script src="script/meteor.js"></script>
+  <script src="script/main.js"></script>
+  <script src="script/firework.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,720 @@
+html {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  width: 100vw;
+  font-family: "STKaiti", "楷体", "Microsoft YaHei", serif;
+  overflow: hidden;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -9999;
+}
+
+.container {
+  height: 100vh;
+  width: 100vh;
+  margin: 0 auto;
+  text-align: center;
+  visibility: hidden;
+  position: relative;
+  overflow: hidden;
+}
+
+.container div.six {
+  top: 15vh;
+  z-index: 1;
+}
+
+.container div.seven,
+.container div.eight {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+}
+
+.container > div {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 20vh;
+}
+
+.one {
+  font-size: 4.5rem;
+}
+
+.greeting-name {
+  display: block;
+  line-height: 1.25;
+}
+
+.one > img {
+  vertical-align: middle;
+  margin-bottom: 10px;
+  max-width: 100%;
+  height: auto;
+}
+
+.two {
+  font-size: 1.2rem;
+  font-weight: lighter;
+}
+
+.three {
+  font-size: 3rem;
+}
+
+.four .text-box {
+  width: 600px;
+  margin: 0 auto;
+  border: 3px solid #aaa;
+  border-radius: 5px;
+  padding: 10px;
+  position: relative;
+}
+
+.text-box p {
+  margin: 0;
+  text-align: left;
+}
+
+.text-box span {
+  visibility: hidden;
+}
+
+.text-box .fake-btn {
+  position: absolute;
+  right: 5px;
+  bottom: 2px;
+  color: #fff;
+  background-color: #03C160;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+.five p {
+  font-size: 2rem;
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.idea-3 strong {
+  padding: 3px 5px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.five .idea-5 {
+  font-size: 4rem;
+}
+
+.idea-5 span,
+.idea-6 span,
+.wish-hbd span {
+  display: inline-block;
+}
+
+.idea-6 span {
+  font-size: 15rem;
+}
+
+.six {
+  position: relative;
+}
+
+.six img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+}
+
+.six .lydia-dp {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.six .hat {
+  position: absolute;
+  width: 80px;
+  top: -70px;
+  left: 49%;
+  transform: scale(1.1);
+}
+
+.baloons img {
+  display: inline-block;
+  position: absolute;
+}
+
+.baloons img:nth-child(even) {
+  left: -10%;
+}
+
+.baloons img:nth-child(odd) {
+  right: -10%;
+}
+
+.baloons img:nth-child(3n + 0) {
+  left: 30%;
+}
+
+.eight svg {
+  width: 25px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  z-index: -1;
+}
+
+.eight svg:nth-child(1) { top: 7vh; left: 5vw; fill: #bd6ecf; }
+.eight svg:nth-child(2) { top: 23vh; left: 35vw; fill: #7dd175; }
+.eight svg:nth-child(3) { top: 33vh; left: 23vw; fill: #349d8b; }
+.eight svg:nth-child(4) { top: 43vh; left: 57vw; fill: #347a9d; }
+.eight svg:nth-child(5) { top: 68vh; left: 7vw; fill: #c66053; }
+.eight svg:nth-child(6) { top: 42vh; left: 77vw; fill: #bfaa40; }
+.eight svg:nth-child(7) { top: 68vh; left: 83vw; fill: #e3bae8; }
+.eight svg:nth-child(8) { top: 86vh; left: 37vw; fill: #8762cb; }
+.eight svg:nth-child(9) { top: 94vh; left: 87vw; fill: #9a90da; }
+
+.wish-hbd {
+  font-size: 3em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.wish h5 {
+  font-weight: lighter;
+  font-size: 2rem;
+  margin: 10px 0 0;
+}
+
+.slideshow {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.slide {
+  position: absolute;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 86vw;
+  max-height: 78vh;
+}
+
+.slide img {
+  max-width: 86vw;
+  max-height: 66vh;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 4px solid #fff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  background: #fff;
+}
+
+.slide-caption {
+  margin: 22px 0 0;
+  font-size: 1.6rem;
+  color: #ff69b4;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+  max-width: 86vw;
+  text-align: center;
+}
+
+@media screen and (max-width: 500px) {
+  .slide img { max-height: 55vh; border-width: 3px; }
+  .slide-caption { font-size: 1.2rem; }
+}
+
+/* ===== 流星幕：照片放映之后、结尾之前 ===== */
+.container > div.meteorScene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 60;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 覆盖全局 canvas 的 z-index:-9999，让它留在流星幕内部 */
+.meteorScene canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.meteorScene .meteorCard {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  padding: 0 24px;
+  z-index: 1;
+}
+
+.meteorEyebrow {
+  font: 500 12px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .62em;
+  text-indent: .62em;
+  color: rgba(255, 226, 186, .62);
+  margin-bottom: 22px;
+}
+
+.meteorTitle {
+  margin: 0;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  font-size: clamp(44px, 8.2vw, 104px);
+  font-weight: 400;
+  letter-spacing: .16em;
+  text-indent: .16em;
+  color: #fff6e8;
+  text-shadow:
+    0 0 18px rgba(255, 238, 205, .55),
+    0 0 64px rgba(255, 168, 86, .42),
+    0 0 140px rgba(255, 120, 60, .25);
+}
+
+.meteorLine {
+  margin: 26px 0 0;
+  font: 300 clamp(13px, 1.5vw, 16px)/2.1 "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: .14em;
+  color: rgba(226, 225, 255, .5);
+}
+
+.meteorDate {
+  margin-top: 34px;
+  font: 400 11px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .5em;
+  text-indent: .5em;
+  color: rgba(255, 226, 186, .32);
+}
+
+/* ===== 许愿幕：照片放映之后、流星幕之前 ===== */
+.container > div.wishScene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 60;
+  visibility: hidden;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.wishScene canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.wishScene .wishCard {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  padding: 0 24px;
+  z-index: 1;
+}
+
+.wishLine1 {
+  margin: 0 0 10px;
+  font-family: inherit;   /* 与前面几幕、验证页同源，均为 body 的楷体 */
+  font-size: clamp(24px, 4vw, 44px);
+  font-weight: 400;
+  letter-spacing: .12em;
+  line-height: 1.5;
+  color: #fff6e8;
+  text-shadow: 0 0 18px rgba(255, 238, 205, .5), 0 0 60px rgba(255, 168, 86, .3);
+}
+
+.wishLine2 {
+  margin: 0 0 18px;
+}
+
+.wishLine2 input {
+  width: min(80vw, 460px);
+  font-family: inherit;   /* input 默认不继承，必须显式声明才能用上楷体 */
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 300;
+  line-height: 2;
+  text-align: center;
+  color: #fff6e8;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 226, 186, .6);
+  outline: none;
+  letter-spacing: .08em;
+}
+
+.wishLine2 input:focus { border-bottom-color: #ffcf9a; }
+.wishLine2 input::placeholder { color: rgba(255, 226, 186, .3); }
+
+.wishError {
+  font-size: 1.05rem;
+  color: #ff9d8a;
+  line-height: 1.6;
+  margin: 6px 0 26px;
+  min-height: 1.4em;
+}
+
+.wishActions {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+}
+
+.wishBtn {
+  padding: 12px 40px;
+  min-height: 48px;
+  min-width: 116px;
+  font-size: 1.05rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wishConfirm {
+  background: #03C160;
+  color: #fff;
+  border: none;
+}
+.wishConfirm:hover { background: #02a953; }
+
+.wishSkip {
+  background: transparent;
+  color: rgba(255, 246, 232, .85);
+  border: 1px solid rgba(255, 226, 186, .45);
+}
+.wishSkip:hover { background: rgba(255, 255, 255, .08); }
+
+@media (max-width: 500px) {
+  .wishBtn { padding: 12px 26px; min-width: 96px; font-size: 1rem; }
+  .wishActions { gap: 12px; }
+}
+
+.nine p {
+  font-size: 2rem;
+  font-weight: lighter;
+}
+
+#replay {
+  z-index: 3;
+  cursor: pointer;
+}
+
+/* 结尾页跳转圣诞树入口 */
+.christmas-btn {
+  display: block;
+  width: fit-content;
+  margin: 1.2rem auto 0;
+  padding: 0.77rem 2.24rem;
+  font-family: inherit;
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #fff0c4;
+  text-decoration: none;
+  border: 1px solid rgba(255, 196, 80, 0.9);
+  border-radius: 999px;
+  background: rgba(255, 168, 48, 0.32);
+  box-shadow: 0 0 18px rgba(255, 180, 60, 0.35);
+  cursor: pointer;
+  pointer-events: none;
+  z-index: 3;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.christmas-btn:hover {
+  background: rgba(255, 168, 48, 0.55);
+  border-color: #ffd27a;
+  box-shadow: 0 0 26px rgba(255, 180, 60, 0.6);
+  transform: translateY(-2px);
+}
+@media screen and (max-width: 500px) {
+  .christmas-btn { font-size: 1.19rem; padding: 0.7rem 1.68rem; }
+}
+
+@media screen and (max-height: 1000px) {
+  .six .hat { left: 49%; }
+}
+
+@media screen and (max-height: 800px) {
+  .six .hat { left: 46%; }
+}
+
+@media screen and (max-height: 700px) {
+  .six .hat { left: 44%; }
+}
+
+@media screen and (max-height: 850px) and (max-width: 450px) {
+  .six .hat { left: 42%; }
+}
+
+@media screen and (max-width: 500px) {
+  .container { width: 90%; }
+  .four .text-box { width: 90%; }
+  .text-box .fake-btn { right: 5px; bottom: -48px; }
+  .idea-5 span { display: block; }
+  .idea-6 span { font-size: 10rem; }
+  .six .hat { width: 50px; top: -20px; }
+  .six .lydia-dp { width: 180px; height: 180px; }
+  .wish-hbd { font-size: 2.2em; }
+  .wish h5 { font-size: 1.4rem; }
+  .nine p { font-size: 1.5rem; font-weight: lighter; }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.play-pause {
+  width: 50px;
+  height: 50px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-image: url('../img/play.svg');
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 100;
+  position: absolute;
+  right: 5vw;
+  top: 5vh;
+  transition: all 0.3s ease-in-out;
+}
+
+.play-pause.playing {
+  background-image: url('../img/pause.svg');
+  animation: rotate 2s linear infinite;
+}
+
+/* 开场加载页：盖住全部内容，资源就绪后淡出 */
+.loadingGate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: #fff;
+  transition: opacity 0.5s ease;
+}
+
+.loadingGate.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-spinner {
+  width: 46px;
+  height: 46px;
+  border: 4px solid #e6e6e6;
+  border-top-color: #03C160;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 18px;
+  font-size: 1rem;
+  color: #888;
+  letter-spacing: 1px;
+}
+
+.loading-bar {
+  width: 180px;
+  height: 5px;
+  margin-top: 16px;
+  background: #eee;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.loading-bar-inner {
+  height: 100%;
+  width: 0%;
+  background: #03C160;
+  border-radius: 3px;
+  transition: width 0.2s ease;
+}
+
+.loading-percent {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.verifyGate {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0 5vw;
+  position: relative;
+  z-index: 30;
+  text-align: center;
+}
+
+.verify-title {
+  font-size: 1.8rem;
+  color: #333;
+  margin: 0 0 28px;
+}
+
+.verify-poem {
+  font-size: 2rem;
+  color: #444;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.verify-poem input {
+  width: 130px;
+  font-size: 1.8rem;
+  font-family: inherit;
+  text-align: center;
+  border: none;
+  border-bottom: 2px solid #03C160;
+  outline: none;
+  background: transparent;
+  color: #ff69b4;
+}
+
+.verify-poem input:focus { border-bottom-color: #ff69b4; }
+
+.verify-error {
+  font-size: 1rem;
+  color: #e74c3c;
+  margin: 6px 0 20px;
+  min-height: 1.4em;
+}
+
+.verify-btn {
+  padding: 14px 40px;
+  min-height: 48px;
+  min-width: 120px;
+  font-size: 1.1rem;
+  background: #03C160;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.verify-btn:hover { background: #02a953; }
+
+@media (max-width: 500px) {
+  .verify-title { font-size: 1.4rem; }
+  .verify-poem { font-size: 1.5rem; }
+  .verify-poem input { width: 100px; font-size: 1.4rem; }
+}
+
+.startSign {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin: 20vh 5vw;
+  position: relative;
+  z-index: 20;
+}
+
+.startSign .button {
+  padding: 1rem 1.6rem;
+  border: 1px solid #03C160;
+  border-radius: 5px;
+}
+
+.startSign .button:hover {
+  background-color: #03C160;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* 倒计时准备页：3 2 1 依次放大淡入淡出 */
+.countdownGate {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.countdownGate .count-num {
+  position: absolute;
+  font-size: 9rem;
+  font-weight: bold;
+  color: #03C160;
+  text-shadow: 0 0 30px rgba(3, 193, 96, 0.35);
+  opacity: 0;
+}
+
+@media (max-width: 600px) {
+  .countdownGate .count-num { font-size: 6rem; }
+}
+
+.config-link {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: #888;
+  text-decoration: none;
+  border-bottom: 1px dashed #aaa;
+}
+
+.config-link:hover {
+  color: #03C160;
+  border-bottom-color: #03C160;
+}
