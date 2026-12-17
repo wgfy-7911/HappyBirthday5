@@ -32,6 +32,48 @@ let isPlaying = false;
 let timeline = null;
 let slideDuration = 3.2;
 
+// ===== 结尾幕自动跳转：5 秒内不点「还有一点点东西」就自动进入下一页 =====
+// P13 的按钮不是唯一入口：倒计时结束仍未点击则自动跳到圣诞树页
+const AUTO_JUMP_SECONDS = 5;
+let autoJumpTimer = null;
+let autoJumpHint = null;
+
+function stopAutoJump() {
+  if (autoJumpTimer) { clearTimeout(autoJumpTimer); autoJumpTimer = null; }
+  if (autoJumpHint) {
+    autoJumpHint.textContent = "";
+    autoJumpHint.classList.remove("show");
+  }
+}
+
+function startAutoJump() {
+  stopAutoJump();
+  const hint = document.getElementById("autoJumpHint");
+  autoJumpHint = hint;
+  let left = AUTO_JUMP_SECONDS;
+  const tick = function () {
+    if (left <= 0) {
+      stopAutoJump();
+      location.href = "christmas/index.html";
+      return;
+    }
+    if (hint) {
+      hint.textContent = left + " 秒后自动继续…";
+      hint.classList.add("show");
+    }
+    left -= 1;
+    autoJumpTimer = setTimeout(tick, 1000);
+  };
+  tick();
+}
+
+// 点「还有一点点东西」= 主动跳转，取消自动跳转倒计时（避免重复导航）
+// 在全局绑定：不依赖时间轴是否已创建，任何时候点按钮都能立刻撤掉倒计时
+(function bindAutoJumpCancel() {
+  const btn = document.getElementById("toChristmas");
+  if (btn) btn.addEventListener("click", function () { stopAutoJump(); });
+})();
+
 // 音乐强制预下载：整首抓成 Blob 后走本地 URL 播放，彻底摆脱播放时的网络缓冲
 let audioBlobUrl = "";
 let audioFetchPromise = null;
@@ -394,6 +436,8 @@ const animationTimeline = () => {
       // 整段动画播完才允许点「再看一次」和圣诞树入口
       if (replayBtn) replayBtn.style.pointerEvents = "auto";
       if (christmasBtn) christmasBtn.style.pointerEvents = "auto";
+      // 5 秒内没人点「还有一点点东西」就自动跳到圣诞树页
+      startAutoJump();
     }
   });
   timeline = tl;
@@ -526,7 +570,7 @@ const animationTimeline = () => {
   tl.set(".meteorScene", { visibility: "visible" })
     .fromTo(".meteorScene", 1.0, { opacity: 0 }, { opacity: 1 })
     .call(function () { if (window.MeteorShow) MeteorShow.start(); })
-    .to(".meteorScene", 0.8, { opacity: 0 }, "+=6")   // 停留 6 秒后淡出
+    .to(".meteorScene", 0.8, { opacity: 0 }, "+=8")   // 停留 8 秒后淡出（总时长 1.0 + 8 + 0.8 = 9.8s）
     .call(function () { if (window.MeteorShow) MeteorShow.stop(); })
     .set(".meteorScene", { visibility: "hidden" });
 
@@ -540,6 +584,7 @@ const animationTimeline = () => {
     if (replayBtn.style.pointerEvents === "none") return;
     replayBtn.style.pointerEvents = "none";  // 重播期间再次锁住，避免连环误触
     if (christmasBtn) christmasBtn.style.pointerEvents = "none";
+    stopAutoJump();  // 重播会重新走一遍时间轴，先撤掉自动跳转倒计时
     tl.restart();
     if (audio && !isPlaying) togglePlay(true);
   });
