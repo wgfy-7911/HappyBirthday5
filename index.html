@@ -101,21 +101,31 @@
     </div>
     <div class="slideshow" id="slideshow"></div>
 
-    <!-- 许愿幕：照片放映之后、流星幕之前，等待用户输入后继续 -->
+    <!-- P11 蛋糕许愿幕：照片放映之后、吹蜡烛烟花幕之前，点蛋糕上的按钮继续 -->
     <div class="wishScene" id="wishScene">
       <canvas id="wishSkyCanvas"></canvas>
-      <div class="wishCard">
-        <p class="wishLine1">请许下你的愿望</p>
-        <p class="wishLine2"><input type="text" id="wishInput" maxlength="60" autocomplete="off" aria-label="写下你的愿望"></p>
-        <p class="wishError" id="wishError"></p>
-        <div class="wishActions">
-          <button type="button" class="wishBtn wishConfirm" id="wishConfirm">确定</button>
-          <button type="button" class="wishBtn wishSkip" id="wishSkip">跳过</button>
+      <div class="wishBg"></div>
+      <div class="wishCard"></div>
+    </div>
+
+    <!-- P12 吹蜡烛烟花幕：蛋糕许愿幕之后、流星幕之前，点烛火吹灭后全屏放烟花视频 -->
+    <div class="cakeScene" id="cakeScene">
+      <div class="cakeBg"></div>
+      <div class="cakeFlameTap" id="cakeFlameTap"></div>
+      <div class="cakeBlowText" id="cakeBlowText">呼——</div>
+      <div class="cakeSmoke" id="ckSm1"></div><div class="cakeSmoke d2" id="ckSm2"></div><div class="cakeSmoke d3" id="ckSm3"></div>
+      <div class="cakeFwWrap" id="cakeFwWrap">
+        <video id="cakeFwVideo" src="img/fireworks.mp4" playsinline muted></video>
+      </div>
+      <div class="cakeFinale" id="cakeFinale">
+        <div class="cakeWishCard" id="cakeWishCard">
+          <div class="cakeSub">愿你所念皆如愿，所行化坦途<br>岁岁平安，天天开心</div>
+          <div class="cakeAutoHint" id="cakeAutoHint" aria-live="polite"></div>
         </div>
       </div>
     </div>
 
-    <!-- 流星幕：照片放映之后、结尾之前 -->
+    <!-- P13 流星幕：吹蜡烛烟花幕之后、结尾之前 -->
     <div class="meteorScene" id="meteorScene">
       <canvas id="meteorCanvas"></canvas>
       <div class="meteorCard">

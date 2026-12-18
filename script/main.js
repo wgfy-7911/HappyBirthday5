@@ -33,7 +33,7 @@ let timeline = null;
 let slideDuration = 3.2;
 
 // ===== 结尾幕自动跳转：5 秒内不点「还有一点点东西」就自动进入下一页 =====
-// P13 的按钮不是唯一入口：倒计时结束仍未点击则自动跳到圣诞树页
+// P14 的按钮不是唯一入口：倒计时结束仍未点击则自动跳到圣诞树页（christmas/index.html）
 const AUTO_JUMP_SECONDS = 5;
 let autoJumpTimer = null;
 let autoJumpHint = null;
@@ -506,66 +506,145 @@ const animationTimeline = () => {
     tl.set(".slideshow", { visibility: "hidden" });
   }
 
-  // ===== 新增：许愿幕（照片放映之后、流星幕之前），暂停等待用户操作 =====
-  const wishScene   = document.getElementById("wishScene");
-  const wishInput   = document.getElementById("wishInput");
-  const wishError   = document.getElementById("wishError");
-  const wishConfirm = document.getElementById("wishConfirm");
-  const wishSkip    = document.getElementById("wishSkip");
+  // ===== P11 蛋糕许愿幕（照片放映之后、吹蜡烛烟花幕之前），停留后自动继续 =====
+  const wishScene = document.getElementById("wishScene");
 
   function leaveWish() {
-    if (wishError) wishError.textContent = "";
-    if (wishInput) wishInput.blur();
-    if (window.SkyShow) SkyShow.stop();
     if (typeof tl.resume === "function") tl.resume(); else tl.play();
   }
 
-  if (wishConfirm) {
-    let lastTouch = 0;
-    function confirmWish() {
-      const v = wishInput ? wishInput.value.replace(/[\s\u3000]/g, "") : "";
-      if (!v) {
-        if (wishError) wishError.textContent = "请输入";
-        if (wishInput) wishInput.focus();
-        return;
-      }
-      leaveWish();
-    }
-    wishConfirm.addEventListener("touchend", function (e) {
-      e.preventDefault(); lastTouch = Date.now(); confirmWish();
-    }, { passive: false });
-    wishConfirm.addEventListener("click", function () {
-      if (Date.now() - lastTouch < 800) return;
-      confirmWish();
-    });
-    if (wishInput) wishInput.addEventListener("keydown", function (e) {
-      const k = (e.key || "").toLowerCase();
-      if (e.keyCode === 13 || k === "enter" || k === "go" || k === "done" || k === "search") {
-        e.preventDefault(); confirmWish();
-      }
-    });
-  }
-  if (wishSkip) {
-    wishSkip.addEventListener("click", function () { leaveWish(); });
-  }
-
   if (wishScene) {
-    // 淡入 → 启动夜空 → 在此暂停，等待确定/跳过
+    // 淡入 → 暂停 1.2 秒 → 自动 resume 进入 P12（无提示文字）
     tl.set(".wishScene", { visibility: "visible" })
       .fromTo(".wishScene", 0.9, { opacity: 0 }, { opacity: 1 })
       .call(function () {
-        if (wishInput) wishInput.value = "";
-        if (wishError) wishError.textContent = "";
-        if (window.SkyShow) SkyShow.start();
+        setTimeout(leaveWish, 1200);
         tl.pause();
       });
-    // leaveWish() 里 resume 之后从这里继续：淡出 → 停夜空 → 隐藏
+    // leaveWish() 里 resume 之后从这里继续：淡出 → 隐藏
     tl.to(".wishScene", 0.7, { opacity: 0 })
-      .call(function () { if (window.SkyShow) SkyShow.stop(); })
       .set(".wishScene", { visibility: "hidden" });
   }
 
-  // ===== 新增：流星幕（照片放映之后、结尾之前）=====
+  // ===== P12 吹蜡烛烟花幕（蛋糕许愿幕之后、流星幕之前），暂停等待用户吹蜡烛 =====
+  // 流程：点烛火 → 「呼——」+烟雾 → 800ms 后全屏放烟花视频（静音）→ 播完出祝福卡
+  //       → 播完出祝福卡 → 停留 5 秒后自动淡出本幕，时间轴接着走流星幕
+  const cakeScene    = document.getElementById("cakeScene");
+  const cakeFlameTap = document.getElementById("cakeFlameTap");
+  const cakeBlowText = document.getElementById("cakeBlowText");
+  const cakeFwWrap   = document.getElementById("cakeFwWrap");
+  const cakeFwVideo  = document.getElementById("cakeFwVideo");
+  const cakeFinale   = document.getElementById("cakeFinale");
+  const cakeWishCard = document.getElementById("cakeWishCard");
+  const cakeAutoHint = document.getElementById("cakeAutoHint");
+
+  function makeCakeSparks() {
+    if (!cakeFinale) return;
+    for (let i = 0; i < 34; i++) {
+      const s = document.createElement("div");
+      s.className = "cakeSpark";
+      s.style.left = (8 + Math.random() * 84) + "%";
+      s.style.top = (12 + Math.random() * 76) + "%";
+      s.style.opacity = "0";
+      s.animate([
+        { opacity: 0, transform: "translateY(0) scale(.5)" },
+        { opacity: 1, transform: "translateY(-24px) scale(1.4)", offset: .35 },
+        { opacity: 0, transform: "translateY(-70px) scale(.2)" }
+      ], { duration: (1400 + Math.random() * 2200), delay: Math.random() * 1200, iterations: Infinity });
+      cakeFinale.appendChild(s);
+    }
+  }
+
+  if (cakeScene) {
+    let armed = false;       // 是否正在等待用户点烛火
+    let cardShown = false;   // 祝福卡是否已出（ended 与定时器双保险，只出一次）
+    let fwTimer = null;
+    let autoTimer = null;    // 祝福卡停留后的自动跳转定时器
+
+    const cakeSmokes = ["ckSm1", "ckSm2", "ckSm3"].map(function (id) {
+      return document.getElementById(id);
+    });
+
+    function cakeClearSparks() {
+      cakeScene.querySelectorAll(".cakeSpark").forEach(function (s) { s.remove(); });
+    }
+
+    // 祝福卡停留 5 秒后自动进入 P13 流星幕（无按钮，倒计时 5 → 4 → … → 继续）
+    const CAKE_AUTO_SECONDS = 5;
+
+    function cakeShowCard() {
+      if (cardShown) return;
+      cardShown = true;
+      if (fwTimer) { clearTimeout(fwTimer); fwTimer = null; }
+      cakeFinale.classList.add("on");
+      cakeWishCard.classList.add("on");
+      makeCakeSparks();
+      let left = CAKE_AUTO_SECONDS;
+      const tick = function () {
+        if (left <= 0) { cakeLeave(); return; }
+        if (cakeAutoHint) cakeAutoHint.textContent = left + " 秒后继续…";
+        left -= 1;
+        autoTimer = setTimeout(tick, 1000);
+      };
+      tick();
+    }
+
+    function cakePlayFireworks() {
+      cardShown = false;
+      if (fwTimer) { clearTimeout(fwTimer); fwTimer = null; }
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+      if (cakeAutoHint) cakeAutoHint.textContent = "";
+      cakeFinale.classList.remove("on");
+      cakeWishCard.classList.remove("on");
+      cakeClearSparks();
+      cakeFwWrap.classList.add("on");
+      try { cakeFwVideo.currentTime = 0; } catch (e) {}
+      const dur = cakeFwVideo.duration || 10.2;
+      cakeFwVideo.addEventListener("ended", cakeShowCard, { once: true });
+      // 兜底：个别环境 ended 事件不触发
+      fwTimer = setTimeout(cakeShowCard, Math.ceil(dur * 1000) + 800);
+      const p = cakeFwVideo.play();
+      if (p && p.catch) p.catch(function () {
+        // 自动播放被拒：等不到画面就直接出祝福卡（用户手动操作后视频可正常播）
+        fwTimer = setTimeout(cakeShowCard, 600);
+      });
+    }
+
+    function cakeOnFlameTap() {
+      if (!armed) return;
+      armed = false;
+      cakeBlowText.classList.add("go");
+      cakeSmokes.forEach(function (s) { if (s) s.classList.add("go"); });
+      setTimeout(cakePlayFireworks, 800);
+    }
+    if (cakeFlameTap) cakeFlameTap.addEventListener("click", cakeOnFlameTap);
+
+    function cakeLeave() {
+      armed = false;
+      cardShown = false;
+      if (fwTimer) { clearTimeout(fwTimer); fwTimer = null; }
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+      if (cakeAutoHint) cakeAutoHint.textContent = "";
+      try { cakeFwVideo.pause(); } catch (e) {}
+      cakeFinale.classList.remove("on");
+      cakeWishCard.classList.remove("on");
+      cakeFwWrap.classList.remove("on");
+      cakeBlowText.classList.remove("go");
+      cakeSmokes.forEach(function (s) { if (s) s.classList.remove("go"); });
+      cakeClearSparks();
+      if (typeof tl.resume === "function") tl.resume(); else tl.play();
+    }
+
+    // 淡入 → 在此暂停，等用户点烛火
+    tl.set(".cakeScene", { visibility: "visible" })
+      .fromTo(".cakeScene", 0.9, { opacity: 0 }, { opacity: 1 })
+      .call(function () { armed = true; tl.pause(); });
+    // 「继续」resume 之后从这里继续：淡出 → 隐藏
+    tl.to(".cakeScene", 0.7, { opacity: 0 })
+      .set(".cakeScene", { visibility: "hidden" });
+  }
+
+  // ===== P13 流星幕（吹蜡烛烟花幕之后、结尾之前）=====
   // WebGL 已在页面加载时初始化好，这里只负责淡入/启动/淡出/停止
   tl.set(".meteorScene", { visibility: "visible" })
     .fromTo(".meteorScene", 1.0, { opacity: 0 }, { opacity: 1 })

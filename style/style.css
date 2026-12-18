@@ -320,7 +320,7 @@ canvas {
   color: rgba(255, 226, 186, .32);
 }
 
-/* ===== 许愿幕：照片放映之后、流星幕之前 ===== */
+/* ===== P11 蛋糕许愿幕：照片放映之后、吹蜡烛烟花幕之前 ===== */
 .container > div.wishScene {
   position: fixed;
   inset: 0;
@@ -393,42 +393,147 @@ canvas {
   min-height: 1.4em;
 }
 
-.wishActions {
-  display: flex;
-  gap: 18px;
-  justify-content: center;
+/* 蛋糕幕化：背景换成蛋糕图（星空画布被盖住，保留不删），字幕用图里自带的 */
+.wishScene .wishBg {
+  position: absolute;
+  inset: 0;
+  background: url("../img/cake-wish.jpg") center / cover no-repeat;
+  z-index: 1;
 }
+.wishScene .wishCard {
+  z-index: 2;
+  top: 70%;
+  transform: none;   /* 倒计时提示落在图中字幕（63~67%）下方，避开文字 */
+}
+.wishScene .wishLine1, .wishScene .wishLine2, .wishScene .wishError { display: none; }
 
-.wishBtn {
-  padding: 12px 40px;
-  min-height: 48px;
-  min-width: 116px;
-  font-size: 1.05rem;
-  border-radius: 6px;
+/* ===== P12 吹蜡烛烟花幕：蛋糕许愿幕之后、流星幕之前 ===== */
+.container > div.cakeScene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 60;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cakeScene .cakeBg {
+  position: absolute;
+  inset: 0;
+  background: url("../img/cake-blow.jpg") center / cover no-repeat;
+}
+/* 烛火热区：火苗位置（火焰中心约在视口 40% 高处） */
+.cakeScene .cakeFlameTap {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  width: 150px;
+  height: 170px;
   cursor: pointer;
-  font-family: inherit;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
+  z-index: 5;
+  pointer-events: auto;
 }
-
-.wishConfirm {
-  background: #03C160;
+.cakeScene .cakeBlowText {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 26%;
+  text-align: center;
+  font-size: 34px;
   color: #fff;
-  border: none;
+  letter-spacing: 6px;
+  opacity: 0;
+  z-index: 6;
+  text-shadow: 0 0 24px rgba(255, 150, 80, .9);
+  pointer-events: none;
 }
-.wishConfirm:hover { background: #02a953; }
+.cakeScene .cakeBlowText.go { animation: cakeBlow .9s ease-out forwards; }
+@keyframes cakeBlow {
+  0% { opacity: 0; transform: scale(.5); }
+  35% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+.cakeScene .cakeSmoke {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(220, 220, 230, .5);
+  filter: blur(2px);
+  opacity: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.cakeScene .cakeSmoke.go { animation: cakeSmokeUp 1.5s ease-out forwards; }
+.cakeScene .cakeSmoke.go.d2 { animation-delay: .25s; left: calc(50% - 16px); }
+.cakeScene .cakeSmoke.go.d3 { animation-delay: .5s; left: calc(50% + 14px); }
+@keyframes cakeSmokeUp {
+  0% { opacity: .65; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-150px) scale(5); }
+}
+/* 烟花视频层：视频静音，播完停在最后一帧，祝福卡盖在上面 */
+.cakeScene .cakeFwWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: none;
+  background: #05030c;
+  pointer-events: auto;
+}
+.cakeScene .cakeFwWrap.on { display: block; }
+.cakeScene .cakeFwWrap video { width: 100%; height: 100%; object-fit: cover; }
+.cakeScene .cakeFinale {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: none;
+}
+.cakeScene .cakeFinale.on { display: block; }
+.cakeScene .cakeWishCard {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 82%;
+  text-align: center;
+  z-index: 10;
+  display: none;
+}
+.cakeScene .cakeWishCard.on { display: block; animation: cakeCardIn 1s ease both; }
+@keyframes cakeCardIn {
+  from { opacity: 0; transform: translate(-50%, -42%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+.cakeScene .cakeSub {
+  color: rgba(255, 238, 215, .95);
+  font-size: 20px;
+  line-height: 2.1;
+  letter-spacing: 3px;
+  text-shadow: 0 0 22px rgba(255, 170, 90, .75), 0 2px 8px rgba(0, 0, 0, .6);
+}
+.cakeScene .cakeAutoHint {
+  margin-top: 18px;
+  font: 300 13px/1.6 "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: .14em;
+  color: rgba(255, 226, 186, .55);
+  min-height: 1.6em;
+}
+.cakeScene .cakeSpark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe9b0;
+  pointer-events: none;
+  z-index: 11;
+}
 
-.wishSkip {
-  background: transparent;
-  color: rgba(255, 246, 232, .85);
-  border: 1px solid rgba(255, 226, 186, .45);
-}
-.wishSkip:hover { background: rgba(255, 255, 255, .08); }
-
-@media (max-width: 500px) {
-  .wishBtn { padding: 12px 26px; min-width: 96px; font-size: 1rem; }
-  .wishActions { gap: 12px; }
-}
+/* ===== P13 流星幕：吹蜡烛烟花幕之后、结尾之前 ===== */
 
 .nine p {
   font-size: 2rem;
@@ -471,7 +576,7 @@ canvas {
   transform: translateY(0) scale(0.99);
 }
 
-/* 结尾页自动跳转提示（5 秒未点击则自动进入下一页） */
+/* 结尾页自动跳转提示（3 秒未点击则自动进入下一页） */
 .auto-jump-hint {
   margin: 0.75rem 0 0;
   min-height: 1.4em;
