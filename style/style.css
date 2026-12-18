@@ -43,6 +43,10 @@ canvas {
   top: 0;
 }
 
+/* 气球爆炸幕（后半段）已禁用：容器不渲染，但 main.js 里的 staggerTo 时间占位保留，
+   时间轴时长与后续放映时机完全不变。气球升空幕（.seven/.baloons）不受影响。 */
+.container div.eight { display: none; }
+
 .container > div {
   position: absolute;
   left: 0;
