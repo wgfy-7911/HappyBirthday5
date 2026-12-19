@@ -32,9 +32,9 @@ let isPlaying = false;
 let timeline = null;
 let slideDuration = 3.2;
 
-// ===== 结尾幕自动跳转：5 秒内不点「还有一点点东西」就自动进入下一页 =====
+// ===== 结尾幕自动跳转：6 秒内不点「还有一点点东西」就自动进入下一页 =====
 // P14 的按钮不是唯一入口：倒计时结束仍未点击则自动跳到圣诞树页（christmas/index.html）
-const AUTO_JUMP_SECONDS = 5;
+const AUTO_JUMP_SECONDS = 6;
 let autoJumpTimer = null;
 let autoJumpHint = null;
 
@@ -436,7 +436,7 @@ const animationTimeline = () => {
       // 整段动画播完才允许点「再看一次」和圣诞树入口
       if (replayBtn) replayBtn.style.pointerEvents = "auto";
       if (christmasBtn) christmasBtn.style.pointerEvents = "auto";
-      // 5 秒内没人点「还有一点点东西」就自动跳到圣诞树页
+      // 6 秒内没人点「还有一点点东西」就自动跳到圣诞树页
       startAutoJump();
     }
   });
@@ -488,8 +488,9 @@ const animationTimeline = () => {
       { scale: 1.4, rotationY: 150 },
       { scale: 1, rotationY: 0, color: "#ff69b4", ease: Expo.easeOut }, 0.1, "party")
     .from(".wish h5", 0.5, { opacity: 0, y: 10, skewX: "-15deg" }, "party")
-    .staggerTo(".eight svg", 1.5, {
-      visibility: "visible", opacity: 0, scale: 80, repeat: 3, repeatDelay: 1.1
+    .staggerTo(".eight svg", 0.5, {
+      visibility: "visible", opacity: 0, scale: 80, repeat: 3, repeatDelay: 0.6
+      // .eight duration 改为 0.5（爆炸已隐藏，不影响视觉）
     }, 0.3)
     .call(function () { if (typeof stopAutoFireworks === "function") stopAutoFireworks(); })
     .to(".six", 0.5, { opacity: 0, y: 30, zIndex: "-1" });
@@ -649,7 +650,7 @@ const animationTimeline = () => {
   tl.set(".meteorScene", { visibility: "visible" })
     .fromTo(".meteorScene", 1.0, { opacity: 0 }, { opacity: 1 })
     .call(function () { if (window.MeteorShow) MeteorShow.start(); })
-    .to(".meteorScene", 0.8, { opacity: 0 }, "+=8")   // 停留 8 秒后淡出（总时长 1.0 + 8 + 0.8 = 9.8s）
+    .to(".meteorScene", 0.8, { opacity: 0 }, "+=10")   // 停留 10 秒后淡出（总时长 1.0 + 10 + 0.8 = 11.8s）
     .call(function () { if (window.MeteorShow) MeteorShow.stop(); })
     .set(".meteorScene", { visibility: "hidden" });
 
